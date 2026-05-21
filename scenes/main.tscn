@@ -3,11 +3,32 @@
 [ext_resource type="Texture2D" uid="uid://fffc8yu5ttbi" path="res://textures/metal_bottom.jpg" id="1_o5qli"]
 [ext_resource type="Shader" uid="uid://ck5n7ue652w4p" path="res://scenes/main.gdshader" id="1_sugp2"]
 [ext_resource type="Texture2D" uid="uid://bb82re126lygm" path="res://textures/metal_wall.jpg" id="2_0wfyh"]
+[ext_resource type="Texture2D" uid="uid://cy27ru2kbdbwt" path="res://textures/steel_top.jpg" id="2_jyhfs"]
+[ext_resource type="Script" uid="uid://b8d5er3j0yhgr" path="res://scripts/player.gd" id="3_tbgi4"]
+
+[sub_resource type="Environment" id="Environment_sugp2"]
+ambient_light_color = Color(1, 1, 1, 1)
+fog_enabled = true
+fog_light_color = Color(1, 1, 1, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0wfyh"]
 albedo_texture = ExtResource("1_o5qli")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_sugp2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o6xl0"]
+albedo_texture = ExtResource("2_jyhfs")
+uv1_triplanar = true
+uv1_triplanar_sharpness = 0.0075463518
+
+[sub_resource type="BoxMesh" id="BoxMesh_jyhfs"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tipki"]
+albedo_texture = ExtResource("1_o5qli")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tefeu"]
+radius = 0.17126465
+height = 0.7869873
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jyhfs"]
 shader = ExtResource("1_sugp2")
@@ -34,55 +55,47 @@ albedo_texture = ExtResource("2_0wfyh")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tefeu"]
 albedo_texture = ExtResource("2_0wfyh")
 
-[sub_resource type="Animation" id="Animation_sugp2"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("SubViewportContainer/Camera3D:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 0, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_jyhfs"]
-resource_name = "test_camera"
-length = 5.0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("SubViewportContainer/Camera3D:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0.033333335, 1.5333333, 3.2666667),
-"transitions": PackedFloat32Array(1, 0.7845841, 1),
-"update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0.25481808, 1.6336281, 0.12566371), Vector3(0.5131268, -0.89011794, 0)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_tbgi4"]
-_data = {
-&"RESET": SubResource("Animation_sugp2"),
-&"test_camera": SubResource("Animation_jyhfs")
-}
-
 [node name="Main" type="Node3D" unique_id=570432461]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=196892204]
+environment = SubResource("Environment_sugp2")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="WorldEnvironment" unique_id=1959598753]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="WorldEnvironment/StaticBody3D" unique_id=362439373]
-transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 18.469486)
 material_override = SubResource("StandardMaterial3D_0wfyh")
 mesh = SubResource("PlaneMesh_sugp2")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/StaticBody3D" unique_id=1957357023]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WorldEnvironment" unique_id=1150633917]
+transform = Transform3D(10.2, 0, 0, 0, 0.704, 0, 0, 0, 0.902, -0.04070449, 4.315656, 3.2629447)
+material_override = SubResource("StandardMaterial3D_o6xl0")
+mesh = SubResource("BoxMesh_jyhfs")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="WorldEnvironment" unique_id=296702642]
+transform = Transform3D(10.2, 0, 0, 0, 0.704, 0, 0, 0, 0.902, -0.041, 4.316, 1.446)
+material_override = SubResource("StandardMaterial3D_o6xl0")
+mesh = SubResource("BoxMesh_jyhfs")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="WorldEnvironment" unique_id=443504178]
+transform = Transform3D(10.2, 0, 0, 0, 0.704, 0, 0, 0, 0.902, -0.041, 4.316, -0.435)
+material_override = SubResource("StandardMaterial3D_o6xl0")
+mesh = SubResource("BoxMesh_jyhfs")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="WorldEnvironment" unique_id=391922406]
+transform = Transform3D(10.2, 0, 0, 0, 0.704, 0, 0, 0, 0.902, -0.041, 4.316, -3.423746)
+material_override = SubResource("StandardMaterial3D_o6xl0")
+mesh = SubResource("BoxMesh_jyhfs")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="WorldEnvironment" unique_id=1677966060]
+transform = Transform3D(9.38915, -0.10968579, 0.32320815, 0, 0.6456103, 0.35967168, -3.9854574, -0.25840354, 0.7614308, -0.04070449, 4.888484, -2.049035)
+material_override = SubResource("StandardMaterial3D_o6xl0")
+mesh = SubResource("BoxMesh_jyhfs")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="WorldEnvironment" unique_id=1286892400]
+transform = Transform3D(10, 0, 0, 0, 0.01, 0, 0, 0, 10, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_tipki")
+use_collision = true
 
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1082139738]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 5.005129, 0)
@@ -90,9 +103,21 @@ light_energy = 17.578
 light_indirect_energy = 0.0
 light_volumetric_fog_energy = 0.0
 spot_range = 9.202
-spot_angle = 34.2
+spot_angle = 23.4
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=335451997]
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=480263551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44155538, 0)
+script = ExtResource("3_tbgi4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=2094399717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.23930788, 0)
+shape = SubResource("CapsuleShape3D_tefeu")
+
+[node name="CameraPivot" type="Node3D" parent="CharacterBody3D" unique_id=1625370508]
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/CameraPivot" unique_id=884498649]
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CharacterBody3D/CameraPivot" unique_id=335451997]
 material = SubResource("ShaderMaterial_jyhfs")
 anchors_preset = 15
 anchor_right = 1.0
@@ -101,35 +126,31 @@ grow_horizontal = 2
 grow_vertical = 2
 stretch = true
 
-[node name="Camera3D" type="Camera3D" parent="SubViewportContainer" unique_id=884498649]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6523149, 0.42764473, 4.3955183)
-
-[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=187706700]
+[node name="SubViewport" type="SubViewport" parent="CharacterBody3D/CameraPivot/SubViewportContainer" unique_id=187706700]
 handle_input_locally = false
 size = Vector2i(1152, 648)
 render_target_update_mode = 4
 
-[node name="CSGBox3D" type="CSGBox3D" parent="SubViewportContainer/SubViewport" unique_id=1358822501]
-transform = Transform3D(-3.715468e-07, 0, 8.5, 0, 6, 0, -8.5, 0, -3.715468e-07, 0.0025482178, 2.4892726, 4.892605)
+[node name="CSGBox3D" type="CSGBox3D" parent="CharacterBody3D/CameraPivot/SubViewportContainer/SubViewport" unique_id=1358822501]
+transform = Transform3D(-2.4041265e-07, 0, 5.5, 0, 4, 0, -5.5, 0, -2.4041265e-07, -0.7141757, 2.0206077, 3.2559366)
 material_override = SubResource("StandardMaterial3D_sugp2")
-size = Vector3(0.005, 1, 1.199707)
+use_collision = true
+size = Vector3(0.005, 1, 1.2087402)
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="SubViewportContainer/SubViewport" unique_id=1144783307]
-transform = Transform3D(-3.715468e-07, 0, 8.5, 0, 6, 0, -8.5, 0, -3.715468e-07, 0.0025482178, 2.4892726, -4.957369)
+[node name="CSGBox3D2" type="CSGBox3D" parent="CharacterBody3D/CameraPivot/SubViewportContainer/SubViewport" unique_id=1144783307]
+transform = Transform3D(-2.4041265e-07, 0, 5.5, 0, 4, 0, -5.5, 0, -2.4041265e-07, -0.69254875, 1.9712014, -3.2716727)
 material_override = SubResource("StandardMaterial3D_jyhfs")
+use_collision = true
 size = Vector3(0.005, 1, 1.199707)
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="SubViewportContainer/SubViewport" unique_id=649837122]
-transform = Transform3D(8.5, 0, 0, 0, 6, 0, 0, 0, 8.5, -4.986111, 2.489, 0)
+[node name="CSGBox3D3" type="CSGBox3D" parent="CharacterBody3D/CameraPivot/SubViewportContainer/SubViewport" unique_id=649837122]
+transform = Transform3D(5.5, 0, 0, 0, 4, 0, 0, 0, 5.5, -3.9680138, 2.0086281, -0.013092041)
 material_override = SubResource("StandardMaterial3D_tbgi4")
-size = Vector3(0.005, 1, 1.199707)
+use_collision = true
+size = Vector3(0.005, 1, 1.2044678)
 
-[node name="CSGBox3D4" type="CSGBox3D" parent="SubViewportContainer/SubViewport" unique_id=237716980]
-transform = Transform3D(8.5, 0, 0, 0, 6, 0, 0, 0, 8.5, 5.075461, 2.489, 0)
+[node name="CSGBox3D4" type="CSGBox3D" parent="CharacterBody3D/CameraPivot/SubViewportContainer/SubViewport" unique_id=237716980]
+transform = Transform3D(5.5, 0, 0, 0, 4, 0, 0, 0, 5.5, 2.623129, 1.9779785, 0)
 material_override = SubResource("StandardMaterial3D_tefeu")
+use_collision = true
 size = Vector3(0.005, 1, 1.199707)
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="SubViewportContainer/SubViewport" unique_id=887552167]
-root_node = NodePath("../../..")
-libraries/ = SubResource("AnimationLibrary_tbgi4")
-autoplay = &"test_camera"
