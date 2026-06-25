@@ -1,4 +1,4 @@
-# ▪️Pleasge, make it... [Game]
+# ▪️Please, make it... [Game]
 
 This is my indie game, created entirely by myself.
 
