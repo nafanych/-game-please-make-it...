@@ -12,3 +12,5 @@ Well... I don't mind sharing. :)
 # 🟦 Discord & My developing
 Join my Discord community, and stay tuned for news and announcements about new games! :)
 -> https://discord.gg/ZWCptCPMmt
+
+<img width="1079" height="1079" alt="image" src="https://github.com/user-attachments/assets/ff1d2f0d-0c1d-4b3b-894d-004045d9f7d2" />
