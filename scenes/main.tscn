@@ -5,14 +5,21 @@
 [ext_resource type="Texture2D" uid="uid://bb82re126lygm" path="res://textures/metal_wall.jpg" id="2_0wfyh"]
 [ext_resource type="Texture2D" uid="uid://cy27ru2kbdbwt" path="res://textures/steel_top.jpg" id="2_jyhfs"]
 [ext_resource type="Script" uid="uid://b8d5er3j0yhgr" path="res://scripts/player.gd" id="3_tbgi4"]
+[ext_resource type="AudioStream" uid="uid://cv7w7dr6py8go" path="res://sounds/horror_warning.mp3" id="3_trceg"]
 [ext_resource type="Script" uid="uid://m7emqrb8igad" path="res://scripts/cameraManager.gd" id="5_eb6dy"]
 [ext_resource type="AudioStream" uid="uid://dq04n3hddvwgo" path="res://sounds/step_1.mp3" id="6_tipki"]
 [ext_resource type="AudioStream" uid="uid://dyjx6f47ekcri" path="res://sounds/step_2.mp3" id="7_85g3d"]
 [ext_resource type="AudioStream" uid="uid://cuiqfv0xv4n0i" path="res://sounds/step_3.mp3" id="8_choun"]
 [ext_resource type="AudioStream" uid="uid://d78our5q4jjh" path="res://sounds/music.mp3" id="9_85g3d"]
-[ext_resource type="AudioStream" uid="uid://cmasua7xc3xco" path="res://sounds/beep.mp3" id="9_choun"]
 [ext_resource type="PackedScene" uid="uid://c7k0qbpnih70k" path="res://models/bunk/bunk.blend" id="11_ya4ey"]
+[ext_resource type="AudioStream" uid="uid://tf8bttuk0mjm" path="res://sounds/myself.mp3" id="13_a8y0u"]
 [ext_resource type="PackedScene" uid="uid://gs5g5l0hf7o6" path="res://models/pipe/pipe.blend" id="13_trceg"]
+[ext_resource type="Script" uid="uid://brx3b2lfu7scw" path="res://scripts/raciaManager.gd" id="14_0ld40"]
+[ext_resource type="AudioStream" uid="uid://c8iwjshdmpc0v" path="res://sounds/heart_tick.mp3" id="14_jkv2x"]
+[ext_resource type="Script" uid="uid://cgnstqclax8bs" path="res://scripts/dialogue.gd" id="16_jbj1t"]
+[ext_resource type="PackedScene" uid="uid://bstfedphgxplg" path="res://models/racia/racia.blend" id="17_muem4"]
+[ext_resource type="AudioStream" uid="uid://c2a2ele1f35t0" path="res://sounds/racia_waiting.mp3" id="18_dp3eg"]
+[ext_resource type="PackedScene" uid="uid://c2q1cgjjcwa1q" path="res://models/table/table.blend" id="20_gqmmt"]
 
 [sub_resource type="Environment" id="Environment_sugp2"]
 ambient_light_color = Color(1, 1, 1, 1)
@@ -25,6 +32,7 @@ uv1_triplanar = true
 uv1_triplanar_sharpness = 0.0075463518
 
 [sub_resource type="BoxMesh" id="BoxMesh_jyhfs"]
+size = Vector3(0.8051758, 1, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tipki"]
 albedo_texture = ExtResource("1_o5qli")
@@ -65,16 +73,6 @@ stream_0/stream = ExtResource("6_tipki")
 stream_1/stream = ExtResource("7_85g3d")
 stream_2/stream = ExtResource("8_choun")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_85g3d"]
-albedo_texture = ExtResource("2_jyhfs")
-
-[sub_resource type="TubeTrailMesh" id="TubeTrailMesh_choun"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ya4ey"]
-albedo_texture = ExtResource("2_0wfyh")
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_eb6dy"]
-
 [sub_resource type="Animation" id="Animation_ya4ey"]
 length = 0.001
 tracks/0/type = "value"
@@ -113,6 +111,30 @@ tracks/2/keys = {
 "update": 0,
 "values": [Vector3(1.9669619, 0.37193656, 2.206417)]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../CanvasEyesEffect/EyesOverlay:color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../CanvasEyesEffect/EyesOverlay:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_eb6dy"]
 resource_name = "morning"
@@ -127,7 +149,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 1.6333333, 4.170824, 5.633333, 7.3333335, 8.7, 9.5, 10.792544, 11.222526, 11.3, 12.733334),
 "transitions": PackedFloat32Array(1.624505, 1, 1, 0.8408963, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(1.05, 2.5, 0.01), Vector3(0.9948377, 2.6179938, 0.010471975), Vector3(0.30892327, 0.56199604, 0.010471975), Vector3(0.08028515, 0.10471976, 0.010471975), Vector3(0.06981317, -0.10471976, 0.010471975), Vector3(0.06981317, -0.17453292, -0.017453292), Vector3(0.06981313, -0.17453289, -0.017453292), Vector3(0.5270894, 2.1101031, -0.017453292), Vector3(0.5270894, 2.1101031, 0.19198622), Vector3(0.2984513, 2.1101031, -0.08726646), Vector3(0, 0.9669124, 0)]
+"values": [Vector3(1.1431906, 2.5132742, 0), Vector3(0.9948377, 2.6179938, 0.010471975), Vector3(0.30892327, 0.56199604, 0.010471975), Vector3(0.08028515, 0.10471976, 0.010471975), Vector3(0.06981317, -0.10471976, 0.010471975), Vector3(0.06981317, -0.17453292, -0.017453292), Vector3(0.06981313, -0.17453289, -0.017453292), Vector3(0.5270894, 2.1101031, -0.017453292), Vector3(0.5270894, 2.1101031, 0.19198622), Vector3(0.2984513, 2.1101031, -0.08726646), Vector3(0, 0.9669124, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -153,6 +175,60 @@ tracks/2/keys = {
 "update": 0,
 "values": [Vector3(1.9669619, 0.37193656, 2.206417), Vector3(1.9669619, 0.37193656, 2.206417), Vector3(1.967, 0.32, 2.206), Vector3(1.967, 0.34, 2.206), Vector3(1.559, 0.6, 2.011)]
 }
+tracks/3/type = "audio"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Player/Ready")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("13_a8y0u")
+}],
+"times": PackedFloat32Array(10.933333)
+}
+tracks/3/use_blend = true
+tracks/4/type = "audio"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../Player/BeepSound")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("14_jkv2x")
+}],
+"times": PackedFloat32Array(0.06666667)
+}
+tracks/4/use_blend = true
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../CanvasEyesEffect/EyesOverlay:color")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.26666668, 3.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../CanvasEyesEffect/EyesOverlay:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_trceg"]
 _data = {
@@ -160,53 +236,18 @@ _data = {
 &"morning": SubResource("Animation_eb6dy")
 }
 
+[sub_resource type="LabelSettings" id="LabelSettings_jbj1t"]
+font_size = 24
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(0.28430176, 0.031677246, 0.31079102)
+
 [node name="Main" type="Node3D" unique_id=570432461]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=196892204]
+[node name="Build" type="WorldEnvironment" parent="." unique_id=196892204]
 environment = SubResource("Environment_sugp2")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="WorldEnvironment" unique_id=1959598753]
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="WorldEnvironment" unique_id=1150633917]
-transform = Transform3D(10.2, 0, 0, 0, 0.704, 0, 0, 0, 0.902, -0.04070449, 4.315656, 3.2629447)
-material_override = SubResource("StandardMaterial3D_o6xl0")
-mesh = SubResource("BoxMesh_jyhfs")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="WorldEnvironment" unique_id=296702642]
-transform = Transform3D(10.2, 0, 0, 0, 0.704, 0, 0, 0, 0.902, -0.041, 4.316, 1.446)
-material_override = SubResource("StandardMaterial3D_o6xl0")
-mesh = SubResource("BoxMesh_jyhfs")
-
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="WorldEnvironment" unique_id=443504178]
-transform = Transform3D(10.2, 0, 0, 0, 0.704, 0, 0, 0, 0.902, -0.041, 4.316, -0.435)
-material_override = SubResource("StandardMaterial3D_o6xl0")
-mesh = SubResource("BoxMesh_jyhfs")
-
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="WorldEnvironment" unique_id=391922406]
-transform = Transform3D(10.2, 0, 0, 0, 0.704, 0, 0, 0, 0.902, -0.041, 4.316, -3.423746)
-material_override = SubResource("StandardMaterial3D_o6xl0")
-mesh = SubResource("BoxMesh_jyhfs")
-
-[node name="MeshInstance3D5" type="MeshInstance3D" parent="WorldEnvironment" unique_id=1677966060]
-transform = Transform3D(9.38915, -0.10968579, 0.32320815, 0, 0.6456103, 0.35967168, -3.9854574, -0.25840354, 0.7614308, -0.04070449, 4.888484, -2.049035)
-material_override = SubResource("StandardMaterial3D_o6xl0")
-mesh = SubResource("BoxMesh_jyhfs")
-
-[node name="CSGBox3D" type="CSGBox3D" parent="WorldEnvironment" unique_id=1286892400]
-transform = Transform3D(10, 0, 0, 0, 0.01, 0, 0, 0, 10, -0.6414032, -0.0025, 0.011520386)
-material_override = SubResource("StandardMaterial3D_tipki")
-use_collision = true
-size = Vector3(0.68400574, 0.5, 0.6728058)
-
-[node name="BeepSound" type="AudioStreamPlayer3D" parent="WorldEnvironment" unique_id=305312888]
-transform = Transform3D(0.7071068, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071068, -3.3179069, 0.12727904, -2.5603719)
-stream = ExtResource("9_choun")
-volume_db = -12.236
-unit_size = 4.71
-pitch_scale = 0.43
-parameters/looping = true
-
-[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1082139738]
+[node name="SpotLight3D" type="SpotLight3D" parent="Build" unique_id=1082139738]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 3.929113, 0)
 light_energy = 1.978
 light_indirect_energy = 0.0
@@ -214,23 +255,82 @@ light_volumetric_fog_energy = 0.0
 spot_range = 9.202
 spot_angle = 23.4
 
-[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=480263551 node_paths=PackedStringArray("anim_player", "intro_camera")]
+[node name="StaticBody3D" type="StaticBody3D" parent="Build" unique_id=1959598753]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Build" unique_id=1150633917]
+transform = Transform3D(10.2, 0, 0, 0, 0.704, 0, 0, 0, 0.902, -0.26164865, 4.315656, 3.2629447)
+material_override = SubResource("StandardMaterial3D_o6xl0")
+mesh = SubResource("BoxMesh_jyhfs")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Build" unique_id=296702642]
+transform = Transform3D(10.2, 0, 0, 0, 0.704, 0, 0, 0, 0.902, -0.041, 4.316, 1.446)
+material_override = SubResource("StandardMaterial3D_o6xl0")
+mesh = SubResource("BoxMesh_jyhfs")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Build" unique_id=443504178]
+transform = Transform3D(10.2, 0, 0, 0, 0.704, 0, 0, 0, 0.902, -0.041, 4.316, -0.435)
+material_override = SubResource("StandardMaterial3D_o6xl0")
+mesh = SubResource("BoxMesh_jyhfs")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Build" unique_id=391922406]
+transform = Transform3D(10.2, 0, 0, 0, 0.704, 0, 0, 0, 0.902, -0.041, 4.316, -3.423746)
+material_override = SubResource("StandardMaterial3D_o6xl0")
+mesh = SubResource("BoxMesh_jyhfs")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Build" unique_id=1677966060]
+transform = Transform3D(9.38915, -0.10968579, 0.32320815, 0, 0.6456103, 0.35967168, -3.9854574, -0.25840354, 0.7614308, -0.04070449, 4.888484, -2.049035)
+material_override = SubResource("StandardMaterial3D_o6xl0")
+mesh = SubResource("BoxMesh_jyhfs")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Build" unique_id=1286892400]
+transform = Transform3D(10, 0, 0, 0, 0.01, 0, 0, 0, 10, -0.6414032, -0.0025, 0.011520386)
+material_override = SubResource("StandardMaterial3D_tipki")
+use_collision = true
+size = Vector3(0.68400574, 0.5, 0.6728058)
+
+[node name="Label3D" type="Label3D" parent="Build" unique_id=1543406058]
+transform = Transform3D(0.6384155, 0.7696918, 3.36443e-08, 0, -4.371139e-08, 1, 0.7696918, -0.6384155, -2.790603e-08, -0.96135086, 0.0032954812, -0.68333304)
+shaded = true
+modulate = Color(1, 0.65999997, 0.65999997, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "7..."
+font_size = 16
+
+[node name="JoinSound" type="AudioStreamPlayer3D" parent="Build" unique_id=1262874599]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0792768, 3.8057995, -2.4332948)
+stream = ExtResource("3_trceg")
+volume_db = -20.0
+autoplay = true
+
+[node name="Bunk" parent="Build" unique_id=1568683103 instance=ExtResource("11_ya4ey")]
+transform = Transform3D(-0.46566123, 0, -0.5226467, 0, 0.5, 0, 0.5226467, 0, -0.46566123, 1.8556771, 0.025160555, 2.480507)
+
+[node name="Pipe" parent="Build" unique_id=479881753 instance=ExtResource("13_trceg")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -2.607502, 0.0037993789, 1.983848)
+
+[node name="Pipe2" parent="Build" unique_id=402511726 instance=ExtResource("13_trceg")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -3.1370888, 0.005, 2.3070807)
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=480263551 node_paths=PackedStringArray("anim_player", "intro_camera", "intro_label")]
 transform = Transform3D(0.5678437, 0, 0.82313627, 0, 1, 0, -0.82313627, 0, 0.5678437, 1.559, 0.6346475, 2.011)
 script = ExtResource("3_tbgi4")
-anim_player = NodePath("../Camera3D/AnimationPlayer")
-intro_camera = NodePath("../Camera3D")
+anim_player = NodePath("../CameraAnimationStart/AnimationPlayer")
+intro_camera = NodePath("../CameraAnimationStart")
+intro_label = NodePath("../Label3D")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=2094399717]
+[node name="PlayerCollishion" type="CollisionShape3D" parent="Player" unique_id=2094399717]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.23930788, 0)
 shape = SubResource("CapsuleShape3D_tefeu")
 
-[node name="CameraPivot" type="Node3D" parent="CharacterBody3D" unique_id=1625370508]
+[node name="CameraPivot" type="Node3D" parent="Player" unique_id=1625370508]
 
-[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/CameraPivot" unique_id=884498649]
-keep_aspect = 0
+[node name="Camera3D" type="Camera3D" parent="Player/CameraPivot" unique_id=884498649]
 script = ExtResource("5_eb6dy")
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="CharacterBody3D/CameraPivot" unique_id=335451997]
+[node name="HandPosition" type="Marker3D" parent="Player/CameraPivot/Camera3D" unique_id=672595494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, -0.3, -0.5)
+
+[node name="Retro" type="SubViewportContainer" parent="Player/CameraPivot" unique_id=335451997]
 material = SubResource("ShaderMaterial_jyhfs")
 anchors_preset = 15
 anchor_right = 1.0
@@ -239,85 +339,152 @@ grow_horizontal = 2
 grow_vertical = 2
 stretch = true
 
-[node name="SubViewport" type="SubViewport" parent="CharacterBody3D/CameraPivot/SubViewportContainer" unique_id=187706700]
+[node name="SubViewport" type="SubViewport" parent="Player/CameraPivot/Retro" unique_id=187706700]
 handle_input_locally = false
 size = Vector2i(1152, 648)
 render_target_update_mode = 4
 
-[node name="CSGBox3D" type="CSGBox3D" parent="CharacterBody3D/CameraPivot/SubViewportContainer/SubViewport" unique_id=1358822501]
+[node name="CSGBox3D" type="CSGBox3D" parent="Player/CameraPivot/Retro/SubViewport" unique_id=1358822501]
 transform = Transform3D(-2.4041265e-07, 0, 5.5, 0, 4, 0, -5.5, 0, -2.4041265e-07, -0.7141757, 1.999434, 3.2559366)
 material_override = SubResource("StandardMaterial3D_sugp2")
 use_collision = true
 size = Vector3(0.005, 1, 1.2087402)
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="CharacterBody3D/CameraPivot/SubViewportContainer/SubViewport" unique_id=1144783307]
+[node name="CSGBox3D2" type="CSGBox3D" parent="Player/CameraPivot/Retro/SubViewport" unique_id=1144783307]
 transform = Transform3D(-2.4041265e-07, 0, 5.5, 0, 4, 0, -5.5, 0, -2.4041265e-07, -0.69254875, 1.9712014, -3.2716727)
 material_override = SubResource("StandardMaterial3D_jyhfs")
 use_collision = true
 size = Vector3(0.005, 1, 1.199707)
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="CharacterBody3D/CameraPivot/SubViewportContainer/SubViewport" unique_id=649837122]
+[node name="CSGBox3D3" type="CSGBox3D" parent="Player/CameraPivot/Retro/SubViewport" unique_id=649837122]
 transform = Transform3D(5.5, 0, 0, 0, 4, 0, 0, 0, 5.5, -3.9680138, 1.9648192, -0.013092041)
 material_override = SubResource("StandardMaterial3D_tbgi4")
 use_collision = true
 size = Vector3(0.005, 1, 1.2044678)
 
-[node name="CSGBox3D5" type="CSGBox3D" parent="CharacterBody3D/CameraPivot/SubViewportContainer/SubViewport" unique_id=450361998]
+[node name="CSGBox3D5" type="CSGBox3D" parent="Player/CameraPivot/Retro/SubViewport" unique_id=450361998]
 transform = Transform3D(1.155825, 2.856114, -3.673079, -5.276227, 1.1293658, 0, 1.0370624, 2.5626445, 4.0937138, -2.7006972, 4.783965, -2.4354994)
 material_override = SubResource("StandardMaterial3D_tbgi4")
 use_collision = true
 size = Vector3(0.005, 0.796875, 0.9402771)
 
-[node name="CSGBox3D4" type="CSGBox3D" parent="CharacterBody3D/CameraPivot/SubViewportContainer/SubViewport" unique_id=237716980]
+[node name="CSGBox3D4" type="CSGBox3D" parent="Player/CameraPivot/Retro/SubViewport" unique_id=237716980]
 transform = Transform3D(5.5, 0, 0, 0, 4, 0, 0, 0, 5.5, 2.623129, 1.9779785, 0)
 material_override = SubResource("StandardMaterial3D_tefeu")
 use_collision = true
 size = Vector3(0.005, 1, 1.199707)
 
-[node name="FootstepsPlayer" type="AudioStreamPlayer3D" parent="CharacterBody3D" unique_id=879563273]
+[node name="PlayerSteps" type="AudioStreamPlayer3D" parent="Player" unique_id=879563273]
 stream = SubResource("AudioStreamRandomizer_ya4ey")
 volume_db = 18.585
 unit_size = 26.65
 max_db = -8.379
 pitch_scale = 0.7
 
-[node name="BodyMusic" type="AudioStreamPlayer3D" parent="CharacterBody3D" unique_id=1117749450]
+[node name="BodyMusic" type="AudioStreamPlayer3D" parent="Player" unique_id=1117749450]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.44155538, 0)
-visible = false
 stream = ExtResource("9_85g3d")
-volume_db = -12.236
+volume_db = -25.036
 unit_size = 4.71
 pitch_scale = 0.43
-parameters/looping = false
+autoplay = true
+parameters/looping = true
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1066301729]
-transform = Transform3D(0.09590474, 0.28324544, 0, -0.028324548, 0.95904744, 0, 0, 0, 0.099999994, 2.4625287, 0.4899068, -1.2737722)
-material_override = SubResource("StandardMaterial3D_85g3d")
-mesh = SubResource("TubeTrailMesh_choun")
+[node name="BeepSound" type="AudioStreamPlayer3D" parent="Player" unique_id=305312888]
+transform = Transform3D(0.9835716, 0, -0.18051916, 0, 1, 0, 0.18051916, 0, 0.9835716, 0, 0, 0)
+volume_db = -14.4
+pitch_scale = 0.65
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1940068582]
-transform = Transform3D(0.34732956, 0, 0.35967025, 9.313226e-10, 0.10000002, 1.8626451e-09, -0.35967025, 0, 0.34732968, 2.221695, -0.34583545, 0.67466545)
-material_override = SubResource("StandardMaterial3D_ya4ey")
-mesh = SubResource("CylinderMesh_eb6dy")
+[node name="Ready" type="AudioStreamPlayer3D" parent="Player" unique_id=662958709]
+volume_db = 20.0
 
-[node name="OmniLight3D" type="OmniLight3D" parent="MeshInstance3D/MeshInstance3D" unique_id=1295549066]
-light_color = Color(1, 0, 0.016666412, 1)
-light_energy = 0.405
+[node name="RaciaManager" type="Node" parent="Player" unique_id=1167746244]
+script = ExtResource("14_0ld40")
 
-[node name="RadioProp" type="Node" parent="." unique_id=1717141235]
-
-[node name="bunk" parent="." unique_id=1568683103 instance=ExtResource("11_ya4ey")]
-transform = Transform3D(-0.46566123, 0, -0.5226467, 0, 0.5, 0, 0.5226467, 0, -0.46566123, 1.8556771, 0.025160555, 2.480507)
-
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1276127308]
+[node name="CameraAnimationStart" type="Camera3D" parent="." unique_id=1276127308]
 transform = Transform3D(-0.80901706, 0.53486174, 0.24375056, 0, 0.41469327, -0.9099613, -0.5877852, -0.7361742, -0.33549392, 1.9669619, 0.37193656, 2.206417)
-keep_aspect = 0
 current = true
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Camera3D" unique_id=151041955]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CameraAnimationStart" unique_id=151041955]
 libraries/ = SubResource("AnimationLibrary_trceg")
-autoplay = &"morning"
 playback_auto_capture_transition_type = 7
 
-[node name="pipe" parent="." unique_id=479881753 instance=ExtResource("13_trceg")]
-transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -2.607502, 0.0037993789, 1.983848)
+[node name="Label3D" type="Label3D" parent="." unique_id=1604763875]
+transform = Transform3D(-0.9986627, 0.034567326, 0.038447186, -0.01599952, 0.50050646, -0.865585, -0.049163982, -0.8650424, -0.49928412, 1.4344051, 2.665803, 2.5180373)
+modulate = Color(0.27265528, 0.2726553, 0.2726553, 1)
+text = "Wake up!
+( Press 'Space' )"
+uppercase = true
+
+[node name="CanvasEyesEffect" type="CanvasLayer" parent="." unique_id=99110045]
+
+[node name="EyesOverlay" type="ColorRect" parent="CanvasEyesEffect" unique_id=818421084]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+
+[node name="CanvasDialog" type="CanvasLayer" parent="." unique_id=833649222]
+script = ExtResource("16_jbj1t")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasDialog" unique_id=1555972968]
+custom_minimum_size = Vector2(500, 120)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -168.0
+offset_right = 250.0
+offset_bottom = -48.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.004899827, 0.004899827, 0.004899827, 1)
+
+[node name="Label" type="Label" parent="CanvasDialog/ColorRect" unique_id=36968268]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_jbj1t")
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="TriggerRacia" type="Area3D" parent="." unique_id=322765295]
+
+[node name="RaciaObject" parent="TriggerRacia" unique_id=244569226 instance=ExtResource("17_muem4")]
+transform = Transform3D(4.871085e-09, 0.11143729, -0.9937714, 1, -4.371139e-08, -1.5087062e-15, -4.343913e-08, -0.9937714, -0.11143729, -3.3474548, 0.026604064, -2.4797978)
+
+[node name="HorrorWarningPlayer" type="AudioStreamPlayer3D" parent="TriggerRacia" unique_id=1258659194]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3304238, 0.11535156, -2.4867017)
+stream = ExtResource("18_dp3eg")
+volume_db = -20.0
+
+[node name="RaciaLight" type="OmniLight3D" parent="TriggerRacia" unique_id=1560394332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3373785, 0.08058973, -2.5364602)
+light_color = Color(0.67828006, 1, 0.5203422, 1)
+light_energy = 0.1
+
+[node name="HorrorTimer" type="Timer" parent="TriggerRacia" unique_id=720580850]
+wait_time = 25.0
+one_shot = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TriggerRacia" unique_id=1694607320]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3432453, 0.020600677, -2.5052862)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="RaciaDangerPlayer" type="AudioStreamPlayer3D" parent="TriggerRacia" unique_id=1056296296]
+stream = ExtResource("3_trceg")
+volume_db = -15.0
+pitch_scale = 0.32
+
+[node name="table" parent="." unique_id=401303357 instance=ExtResource("20_gqmmt")]
+transform = Transform3D(-0.15, 0, -2.2649372e-08, 0, 0.15, 0, 2.2649372e-08, 0, -0.15, 2.2314563, -0.0014764965, -0.35411695)
