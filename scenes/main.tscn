@@ -8,7 +8,9 @@
 [ext_resource type="AudioStream" uid="uid://cv7w7dr6py8go" path="res://sounds/horror_warning.mp3" id="3_trceg"]
 [ext_resource type="Script" uid="uid://m7emqrb8igad" path="res://scripts/cameraManager.gd" id="5_eb6dy"]
 [ext_resource type="AudioStream" uid="uid://dq04n3hddvwgo" path="res://sounds/step_1.mp3" id="6_tipki"]
+[ext_resource type="Script" uid="uid://bhxh7g87r35mm" path="res://scripts/bunk_trigger.gd" id="6_yc10j"]
 [ext_resource type="AudioStream" uid="uid://dyjx6f47ekcri" path="res://sounds/step_2.mp3" id="7_85g3d"]
+[ext_resource type="Script" uid="uid://dmi1w62hd544u" path="res://scripts/pipe_trigger.gd" id="7_pm3ni"]
 [ext_resource type="AudioStream" uid="uid://cuiqfv0xv4n0i" path="res://sounds/step_3.mp3" id="8_choun"]
 [ext_resource type="AudioStream" uid="uid://d78our5q4jjh" path="res://sounds/music.mp3" id="9_85g3d"]
 [ext_resource type="PackedScene" uid="uid://c7k0qbpnih70k" path="res://models/bunk/bunk.blend" id="11_ya4ey"]
@@ -16,9 +18,11 @@
 [ext_resource type="PackedScene" uid="uid://gs5g5l0hf7o6" path="res://models/pipe/pipe.blend" id="13_trceg"]
 [ext_resource type="Script" uid="uid://brx3b2lfu7scw" path="res://scripts/raciaManager.gd" id="14_0ld40"]
 [ext_resource type="AudioStream" uid="uid://c8iwjshdmpc0v" path="res://sounds/heart_tick.mp3" id="14_jkv2x"]
+[ext_resource type="AudioStream" uid="uid://c1t1ueog30dx2" path="res://sounds/cinematic_hit.mp3" id="15_yc10j"]
 [ext_resource type="Script" uid="uid://cgnstqclax8bs" path="res://scripts/dialogue.gd" id="16_jbj1t"]
 [ext_resource type="PackedScene" uid="uid://bstfedphgxplg" path="res://models/racia/racia.blend" id="17_muem4"]
 [ext_resource type="AudioStream" uid="uid://c2a2ele1f35t0" path="res://sounds/racia_waiting.mp3" id="18_dp3eg"]
+[ext_resource type="AudioStream" uid="uid://c4pq7vulk4jc5" path="res://sounds/cinematic-hit_mini.mp3" id="19_y6deb"]
 [ext_resource type="PackedScene" uid="uid://c2q1cgjjcwa1q" path="res://models/table/table.blend" id="20_gqmmt"]
 
 [sub_resource type="Environment" id="Environment_sugp2"]
@@ -36,6 +40,12 @@ size = Vector3(0.8051758, 1, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tipki"]
 albedo_texture = ExtResource("1_o5qli")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yf5fn"]
+size = Vector3(1.3645592, 0.064453125, 2.050439)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pm3ni"]
+size = Vector3(0.51027274, 0.064453125, 0.7168365)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tefeu"]
 radius = 0.17126465
@@ -247,6 +257,13 @@ size = Vector3(0.28430176, 0.031677246, 0.31079102)
 [node name="Build" type="WorldEnvironment" parent="." unique_id=196892204]
 environment = SubResource("Environment_sugp2")
 
+[node name="Label3D2" type="Label3D" parent="Build" unique_id=575709340]
+transform = Transform3D(-0.22325014, -0.97476107, -4.260816e-08, 0, -4.3711385e-08, 0.99999994, -0.97476107, 0.22325014, 9.7585735e-09, -2.0908563, 0.0058158934, 1.6931365)
+shaded = true
+outline_modulate = Color(0, 0, 0, 0)
+text = "∞"
+font_size = 36
+
 [node name="SpotLight3D" type="SpotLight3D" parent="Build" unique_id=1082139738]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 3.929113, 0)
 light_energy = 1.978
@@ -283,7 +300,7 @@ material_override = SubResource("StandardMaterial3D_o6xl0")
 mesh = SubResource("BoxMesh_jyhfs")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="Build" unique_id=1286892400]
-transform = Transform3D(10, 0, 0, 0, 0.01, 0, 0, 0, 10, -0.6414032, -0.0025, 0.011520386)
+transform = Transform3D(10, 0, 0, 0, 0.01, 0, 0, 0, 10, -0.64081705, -0.0029829764, 0.009949446)
 material_override = SubResource("StandardMaterial3D_tipki")
 use_collision = true
 size = Vector3(0.68400574, 0.5, 0.6728058)
@@ -294,12 +311,12 @@ shaded = true
 modulate = Color(1, 0.65999997, 0.65999997, 1)
 outline_modulate = Color(0, 0, 0, 0)
 text = "7..."
-font_size = 16
+font_size = 24
 
 [node name="JoinSound" type="AudioStreamPlayer3D" parent="Build" unique_id=1262874599]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0792768, 3.8057995, -2.4332948)
 stream = ExtResource("3_trceg")
-volume_db = -20.0
+volume_db = -10.0
 autoplay = true
 
 [node name="Bunk" parent="Build" unique_id=1568683103 instance=ExtResource("11_ya4ey")]
@@ -310,6 +327,20 @@ transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -2.607502, 0.0037993789
 
 [node name="Pipe2" parent="Build" unique_id=402511726 instance=ExtResource("13_trceg")]
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -3.1370888, 0.005, 2.3070807)
+
+[node name="Area3D" type="Area3D" parent="Build" unique_id=1145953541]
+script = ExtResource("6_yc10j")
+
+[node name="ShapeBunk" type="CollisionShape3D" parent="Build/Area3D" unique_id=727929626]
+transform = Transform3D(0.7875251, -0.0022612102, -0.61627835, -0.020447124, 0.99934673, -0.029795567, 0.61594313, 0.03606588, 0.7869644, 1.528115, -0.0034869653, 2.2813559)
+shape = SubResource("BoxShape3D_yf5fn")
+
+[node name="Area3D2" type="Area3D" parent="Build" unique_id=1768337901]
+script = ExtResource("7_pm3ni")
+
+[node name="ShapePipe" type="CollisionShape3D" parent="Build/Area3D2" unique_id=447295826]
+transform = Transform3D(0.89087564, 0.067305386, 0.44923276, -0.054890405, 0.9976918, -0.04062303, -0.4509184, 0.011532234, 0.8924906, -2.086522, 0.0067426814, 1.6673727)
+shape = SubResource("BoxShape3D_pm3ni")
 
 [node name="Player" type="CharacterBody3D" parent="." unique_id=480263551 node_paths=PackedStringArray("anim_player", "intro_camera", "intro_label")]
 transform = Transform3D(0.5678437, 0, 0.82313627, 0, 1, 0, -0.82313627, 0, 0.5678437, 1.559, 0.6346475, 2.011)
@@ -393,6 +424,7 @@ parameters/looping = true
 [node name="BeepSound" type="AudioStreamPlayer3D" parent="Player" unique_id=305312888]
 transform = Transform3D(0.9835716, 0, -0.18051916, 0, 1, 0, 0.18051916, 0, 0.9835716, 0, 0, 0)
 volume_db = -14.4
+max_db = -8.447
 pitch_scale = 0.65
 
 [node name="Ready" type="AudioStreamPlayer3D" parent="Player" unique_id=662958709]
@@ -400,6 +432,19 @@ volume_db = 20.0
 
 [node name="RaciaManager" type="Node" parent="Player" unique_id=1167746244]
 script = ExtResource("14_0ld40")
+
+[node name="CinematicHit" type="AudioStreamPlayer2D" parent="Player" unique_id=1255159476]
+stream = ExtResource("15_yc10j")
+
+[node name="RaciaDialog" type="AudioStreamPlayer3D" parent="Player" unique_id=26002595]
+stream = ExtResource("18_dp3eg")
+volume_db = -35.0
+pitch_scale = 0.53
+
+[node name="CinematicHitWhile" type="AudioStreamPlayer2D" parent="Player" unique_id=637400223]
+stream = ExtResource("19_y6deb")
+pitch_scale = 0.55
+parameters/looping = true
 
 [node name="CameraAnimationStart" type="Camera3D" parent="." unique_id=1276127308]
 transform = Transform3D(-0.80901706, 0.53486174, 0.24375056, 0, 0.41469327, -0.9099613, -0.5877852, -0.7361742, -0.33549392, 1.9669619, 0.37193656, 2.206417)
@@ -410,10 +455,19 @@ libraries/ = SubResource("AnimationLibrary_trceg")
 playback_auto_capture_transition_type = 7
 
 [node name="Label3D" type="Label3D" parent="." unique_id=1604763875]
-transform = Transform3D(-0.9986627, 0.034567326, 0.038447186, -0.01599952, 0.50050646, -0.865585, -0.049163982, -0.8650424, -0.49928412, 1.4344051, 2.665803, 2.5180373)
+transform = Transform3D(-0.99955904, 0.013888549, 0.026247093, -0.015752835, 0.50126326, -0.8651515, -0.025172403, -0.8651833, -0.5008235, 1.4344051, 2.665803, 2.5332422)
 modulate = Color(0.27265528, 0.2726553, 0.2726553, 1)
 text = "Wake up!
 ( Press 'Space' )"
+uppercase = true
+
+[node name="SettingsLabel" type="Label3D" parent="Label3D" unique_id=2085774530]
+transform = Transform3D(0.9991405, 0.035732947, 0.02100424, -0.03576503, 0.99935955, 0.0011549294, -0.020949485, -0.0019051433, 0.99977875, -0.1158241, 0.0761345, 1.0492702)
+modulate = Color(0.27265528, 0.2726553, 0.2726553, 1)
+text = "( 'ESC - Leave )
+( 'F1' - SWAP language )
+( 'Scroll' - set sound volume )"
+font_size = 16
 uppercase = true
 
 [node name="CanvasEyesEffect" type="CanvasLayer" parent="." unique_id=99110045]
@@ -432,7 +486,7 @@ mouse_filter = 2
 script = ExtResource("16_jbj1t")
 
 [node name="ColorRect" type="ColorRect" parent="CanvasDialog" unique_id=1555972968]
-custom_minimum_size = Vector2(500, 120)
+custom_minimum_size = Vector2(550, 120)
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -456,7 +510,15 @@ grow_vertical = 2
 label_settings = SubResource("LabelSettings_jbj1t")
 horizontal_alignment = 1
 vertical_alignment = 1
-uppercase = true
+autowrap_mode = 2
+
+[node name="CanvasLayerNotify" type="CanvasLayer" parent="." unique_id=1423207893]
+
+[node name="LabelNotify" type="Label" parent="CanvasLayerNotify" unique_id=1530769737]
+offset_left = 30.0
+offset_top = 30.0
+offset_right = 242.0
+offset_bottom = 85.0
 
 [node name="TriggerRacia" type="Area3D" parent="." unique_id=322765295]
 

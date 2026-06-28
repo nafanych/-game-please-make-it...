@@ -12,6 +12,7 @@ var is_blinking: bool = false
 @onready var horror_timer: Timer = get_node("/root/Main/TriggerRacia/HorrorTimer")
 @onready var racia_danger_sound: AudioStreamPlayer3D = get_node("/root/Main/TriggerRacia/RaciaDangerPlayer")
 @onready var racia = get_node("/root/Main/TriggerRacia/RaciaObject")
+@onready var racia_dialog = get_node("/root/Main/Player/RaciaDialog")
 
 func _ready():
 	if horror_light:
@@ -33,10 +34,11 @@ func _on_horror_timer_timeout():
 		horror_sound.play()
 	is_blinking = true
 	blink_loop()
+	dialogue_layer.start([Settings.t("hint_1")])
 
 	await get_tree().create_timer(20.0).timeout
 	if not racia_picked:
-		dialogue_layer.start(["Maybe it's worth picking up the radio?...."])
+		dialogue_layer.start([Settings.t("hint_2")])
 
 	await get_tree().create_timer(10.0).timeout
 	if not racia_picked:
@@ -56,7 +58,7 @@ func _start_danger_mode():
 
 	_shake_escalate()
 
-	await get_tree().create_timer(5.0).timeout
+	await get_tree().create_timer(4.0).timeout
 	get_tree().reload_current_scene()
 
 func _shake_escalate():
@@ -92,6 +94,7 @@ func _on_trigger_body_entered(body):
 			return
 		racia_picked = true
 		is_blinking = false
+		startDialog()
 		if horror_light:
 			horror_light.light_energy = 0.0
 		if horror_sound:
@@ -102,15 +105,53 @@ func _on_trigger_body_entered(body):
 			racia.position = Vector3(-0.492716, 0.132729, 0.16303)
 			racia.rotation = Vector3(0.0, 5.045451, 0.0)
 
-# func _process(delta):
-# 	if not racia or racia.get_parent() != hand_position:
-# 		return
-# 	if Input.is_key_pressed(KEY_KP_8): racia.position.z -= delta * 0.1
-# 	if Input.is_key_pressed(KEY_KP_2): racia.position.z += delta * 0.1
-# 	if Input.is_key_pressed(KEY_KP_4): racia.position.x -= delta * 0.1
-# 	if Input.is_key_pressed(KEY_KP_6): racia.position.x += delta * 0.1
-# 	if Input.is_key_pressed(KEY_KP_7): racia.position.y += delta * 0.1
-# 	if Input.is_key_pressed(KEY_KP_1): racia.position.y -= delta * 0.1
-# 	if Input.is_key_pressed(KEY_KP_9): racia.rotation.y += delta * 0.5
-# 	if Input.is_key_pressed(KEY_KP_3): racia.rotation.y -= delta * 0.5
-# 	print(racia.position, racia.rotation)
+func startDialog():
+	await get_tree().create_timer(1.2).timeout
+	dialogue_layer.start([Settings.t("start_1")])
+
+	await get_tree().create_timer(5.0).timeout
+	racia_dialog.play()
+	dialogue_layer.start([Settings.t("start_2")])
+	await get_tree().create_timer(2.5).timeout
+	racia_dialog.stop()
+
+	await get_tree().create_timer(0.5).timeout
+	racia_dialog.play()
+	dialogue_layer.start([Settings.t("start_3")])
+	await get_tree().create_timer(2.0).timeout
+	racia_dialog.stop()
+
+	await get_tree().create_timer(1.0).timeout
+	dialogue_layer.start([Settings.t("start_4")])
+
+	await get_tree().create_timer(4.0).timeout
+	racia_dialog.play()
+	dialogue_layer.start([Settings.t("start_5")])
+	await get_tree().create_timer(4.0).timeout
+	racia_dialog.stop()
+
+	await get_tree().create_timer(1.0).timeout
+	racia_dialog.play()
+	dialogue_layer.start([Settings.t("start_6")])
+	await get_tree().create_timer(5.0).timeout
+	racia_dialog.stop()
+
+	await get_tree().create_timer(5.5).timeout
+	dialogue_layer.start([Settings.t("start_7")])
+
+	await get_tree().create_timer(2.0).timeout
+	dialogue_layer.start([Settings.t("start_8")])
+
+	await get_tree().create_timer(5.0).timeout
+	racia_dialog.play()
+	dialogue_layer.start([Settings.t("start_9")])
+	await get_tree().create_timer(1.5).timeout
+	racia_dialog.stop()
+
+	await get_tree().create_timer(1.5).timeout
+	racia_dialog.play()
+	dialogue_layer.start([Settings.t("start_10")])
+	await get_tree().create_timer(4.0).timeout
+	racia_dialog.stop()
+
+	get_node("/root/Main/Build/Area3D").ready_to_trigger = true
