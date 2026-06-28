@@ -35,13 +35,16 @@ func set_volume(val: float):
 	show_notify('volume : ' + str(int(volume * 50)) + "%")
 
 func _input(event):
+	if get_tree().current_scene.scene_file_path == "res://scenes/end.tscn":
+		return
+		
 	if event is InputEventKey and event.pressed:
 		if event.keycode == KEY_ESCAPE:
 			get_tree().quit()
 		if event.keycode == KEY_F1:
 			swap_language()
 			notify_running = false
-			show_notify("language : " + language.to_upper())
+			show_notify("language dialogs : " + language.to_upper())
 
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:

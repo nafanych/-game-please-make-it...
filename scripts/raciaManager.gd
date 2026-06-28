@@ -88,6 +88,7 @@ func blink_loop():
 	if horror_sound:
 		horror_sound.stop()
 
+
 func _on_trigger_body_entered(body):
 	if body == get_parent():
 		if racia_picked:
@@ -102,8 +103,8 @@ func _on_trigger_body_entered(body):
 		camera.stop_all()
 		if racia:
 			racia.reparent(hand_position, false)
-			racia.position = Vector3(-0.492716, 0.132729, 0.16303)
-			racia.rotation = Vector3(0.0, 5.045451, 0.0)
+			racia.position = Vector3.ZERO
+			racia.rotation = Vector3.ZERO
 
 func startDialog():
 	await get_tree().create_timer(1.2).timeout

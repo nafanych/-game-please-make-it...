@@ -36,7 +36,7 @@ func _continue_dialog():
 	await get_tree().create_timer(3.0).timeout
 	racia_dialog.play()
 	dialogue_layer.start([Settings.t("pipe_2")])
-	await get_tree().create_timer(4.0).timeout
+	await get_tree().create_timer(2.5).timeout
 	racia_dialog.stop()
 
 	await get_tree().create_timer(5.0).timeout
@@ -60,6 +60,10 @@ func _continue_dialog():
 	get_node("/root/Main/Player/BodyMusic").stop()
 	cinematic_hit_while.play()
 
+	var world_env = get_node("/root/Main/Build")
+	world_env.environment.fog_light_color = Color(0, 0, 0)
+	get_node("/root/Main/Build/SpotLight3D").visible = false
+
 	await get_tree().create_timer(3.0).timeout
 	racia_dialog.play()
 	dialogue_layer.start([Settings.t("pipe_7")])
@@ -77,3 +81,5 @@ func _continue_dialog():
 
 	await get_tree().create_timer(4.0).timeout
 	get_node("/root/Main/Build/Area3D").ready_to_trigger = true
+	get_node("/root/Main/Build/Area3D").sleep_mode = true
+	get_node("/root/Main/Build/Area3D")._start_pressure_timer()

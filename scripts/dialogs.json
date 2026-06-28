@@ -34,7 +34,9 @@
         "pipe_7": "YOU...???: I AM YOU.",
         "pipe_8": "???...YOU: ???????",
         "pipe_9": "YOU...YOU: I'M TRAPPED HERE......OR AM I?",
-        "pipe_10": "...: ...Sleep. Or try to understand what's happening..."
+        "pipe_10": "...: ...Sleep. Or try to understand what's happening...",
+		"pressure": "DO IT!",
+		"pressure_end": "???: You didn't do it."
 	},
 	"ru": {
 		"start_1": "Вы: ...Алло?",
@@ -70,7 +72,9 @@
 		"pipe_6": "???: ЭТО БЕСКОНЕЧНОСТЬ.",
         "pipe_7": "YOU...???: Я - ЭТО ТЫ.",
         "pipe_8": "???...YOU: ???????",
-        "pipe_9": "YOU...YOU: Я ЗАСТРАЛ ЗДЕСЬ..........ИЛИ НЕТ?",
-        "pipe_10": "..... Усните, или пытайтесь понять, что происходит..... "
+        "pipe_9": "YOU...YOU: Я ЗАСТРЯЛ ЗДЕСЬ..........ИЛИ НЕТ?",
+        "pipe_10": "..... Усните, или пытайтесь понять, что происходит..... ",
+		"pressure": "СДЕЛАЙ ЭТО!",
+		"pressure_end": "???: Ты не сделал это."
 	}
 }

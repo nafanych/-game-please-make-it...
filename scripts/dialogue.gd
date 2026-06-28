@@ -16,47 +16,47 @@ var hide_timer = 0.0
 var waiting_to_hide = false
 
 func start(text_lines: Array):
-    lines = text_lines
-    current = 0
-    label.text = ""
-    bar.visible = true
-    type_line()
+	lines = text_lines
+	current = 0
+	label.text = ""
+	bar.visible = true
+	type_line()
 
 func type_line():
-    if current >= lines.size():
-        return
-    full_text = lines[current]
-    displayed = ""
-    char_index = 0
-    typing = true
-    waiting_to_hide = false
-    hide_timer = 0.0
+	if current >= lines.size():
+		return
+	full_text = lines[current]
+	displayed = ""
+	char_index = 0
+	typing = true
+	waiting_to_hide = false
+	hide_timer = 0.0
 
 func _process(delta):
-    if not bar.visible:
-        return
+	if not bar.visible:
+		return
 
-    if typing:
-        shake_timer += delta
-        if shake_timer >= type_speed:
-            shake_timer = 0.0
-            if char_index < full_text.length():
-                displayed += full_text[char_index]
-                char_index += 1
-                label.text = displayed
-                label.position.x = randf_range(-2, 2)
-                label.position.y = randf_range(-2, 2)
-            else:
-                typing = false
-                label.position = Vector2.ZERO
-                if current >= lines.size() - 1:
-                    waiting_to_hide = true
+	if typing:
+		shake_timer += delta
+		if shake_timer >= type_speed:
+			shake_timer = 0.0
+			if char_index < full_text.length():
+				displayed += full_text[char_index]
+				char_index += 1
+				label.text = displayed
+				label.position.x = randf_range(-2, 2)
+				label.position.y = randf_range(-2, 2)
+			else:
+				typing = false
+				label.position = Vector2.ZERO
+				if current >= lines.size() - 1:
+					waiting_to_hide = true
 
-    if waiting_to_hide:
-        hide_timer += delta
-        if hide_timer >= 2.5:
-            bar.visible = false
-            waiting_to_hide = false
+	if waiting_to_hide:
+		hide_timer += delta
+		if hide_timer >= 2.5:
+			bar.visible = false
+			waiting_to_hide = false
 
 func _ready():
-    bar.visible = false
+	bar.visible = false
