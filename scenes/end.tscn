@@ -593,3 +593,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.79877, -3.8146973e-06, -4.
 
 [node name="Objects65" parent="OBJECTS" unique_id=674837853 instance=ExtResource("1_p7m4f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30904484, -1.9073486e-06, -1.3177223)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1404899924]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -8.488779, 48.45546, -13.241592)
+light_energy = 16.0
+light_specular = 16.0
+spot_range = 4096.0
+spot_attenuation = 0.7
+spot_angle = 37.39
